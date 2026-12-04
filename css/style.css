@@ -287,3 +287,18 @@ button { font: inherit; }
 }
 .proj-add { align-items: center; justify-content: center; gap: 4px; padding: 0; font: inherit; min-height: 112px; }
 .proj-add .proj-plus { font-size: 26px; line-height: 1; color: var(--sub); }
+
+/* 水印「小红书 @盖比Gabe」：标题旁边一行、预览画面右下角一个（只在页面上，不进导出的图和视频）；本地打开时不显示 */
+.brand-by { font-weight: 500; font-size: 12px; color: var(--sub); letter-spacing: 0; margin-left: 2px; }
+.canvas-wrap { position: relative; }
+.wm {
+  position: absolute; right: 10px; bottom: 10px; z-index: 2; pointer-events: none;
+  padding: 4px 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.38); color: rgba(255, 255, 255, 0.92);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.start-by { margin-top: 18px; color: var(--sub); font-size: 12px; }
+html.local .by-gabe { display: none; }
+/* 窄屏标题栏放不下，只留画面角上那个 */
+@media (max-width: 760px) { .brand-by { display: none; } }
+@media (max-width: 420px) { .wm { right: 8px; bottom: 8px; font-size: 11px; padding: 3px 8px; } }

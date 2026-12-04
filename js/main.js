@@ -428,6 +428,7 @@ function buildStart(root) {
   s2.appendChild(cardsEl);
   const s3 = section(root, '3  接着改');
   hint(s3, '「封面」改文字、滤镜和贴纸，「唱片」改材质、纹理和颜色，「中心标贴」改唱片中间的圆形贴纸，改完去「导出」保存');
+  root.appendChild(el('div', 'by-gabe start-by', '小红书 @盖比Gabe 制作'));
 }
 
 // ---------------- 封面 ----------------
