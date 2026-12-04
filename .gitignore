@@ -1,0 +1,8 @@
+# 参考图、原始素材、开发用的页面和样片不上传
+/references/
+/assets-src/flowers-raw/
+/assets-src/textures-raw/
+/dev/*
+!/dev/serve.py
+!/dev/deploy.sh
+.DS_Store
