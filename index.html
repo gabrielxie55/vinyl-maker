@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>黑胶工坊</title>
+  <meta name="description" content="上传一张照片，做一张属于你的限定黑胶唱片">
+  <meta name="theme-color" content="#0f0f10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23111'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23333' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23ff5a36'/%3E%3Ccircle cx='32' cy='32' r='2' fill='%23111'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo"></span><span class="brand-text">黑胶工坊</span></div>
+    <div class="views">
+      <button data-view="cover" type="button">封面</button>
+      <button data-view="disc" type="button">唱片</button>
+      <button data-view="mockup" type="button">成品</button>
+      <button data-view="video" type="button">视频</button>
+    </div>
+    <button class="btn small" id="btnUploadTop" type="button">新作品</button>
+  </header>
+
+  <main class="app">
+    <section class="stage">
+      <div class="canvas-area">
+        <div class="canvas-wrap" id="canvasWrap"><canvas id="stage"></canvas></div>
+      </div>
+      <div class="stage-foot">
+        <span class="stage-hint" id="stageHint"></span>
+        <span class="stage-tools">
+          <button class="btn tiny" id="btnStrobe" type="button" hidden>频闪播放</button>
+          <button class="btn tiny" id="btnFlip" type="button" hidden>翻到 B 面</button>
+          <button class="btn tiny" id="btnLights" type="button" hidden>关灯看夜光</button>
+          <button class="btn tiny" id="btnSpin" type="button">暂停转动</button>
+          <button class="btn tiny" id="btnZoom" type="button">放大预览</button>
+          <button class="btn tiny" id="btnGyro" type="button" hidden>晃手机看反光</button>
+        </span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <nav class="tabs">
+        <button data-tab="start" type="button">开始</button>
+        <button data-tab="cover" type="button">封面</button>
+        <button data-tab="disc" type="button">唱片</button>
+        <button data-tab="label" type="button">中心标贴</button>
+        <button data-tab="export" type="button">导出</button>
+        <button data-tab="video" type="button">视频</button>
+      </nav>
+      <div class="tab-body" id="tab-start"></div>
+      <div class="tab-body" id="tab-cover" hidden></div>
+      <div class="tab-body" id="tab-disc" hidden></div>
+      <div class="tab-body" id="tab-label" hidden></div>
+      <div class="tab-body" id="tab-export" hidden></div>
+      <div class="tab-body" id="tab-video" hidden></div>
+    </section>
+  </main>
+
+  <input type="file" id="file" accept="image/*" hidden>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-img"><img id="modalImg" alt="导出的图片"></div>
+      <div class="modal-msg" id="modalMsg"></div>
+      <div class="btn-row">
+        <a class="btn primary" id="modalDl" download>下载</a>
+        <button class="btn" id="modalClose" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="cropModal" hidden>
+    <div class="modal-card crop-card">
+      <div class="crop-head">
+        <div class="crop-title">裁剪照片</div>
+        <button class="btn tiny" id="cropReset" type="button">还原</button>
+      </div>
+      <div class="crop-sub">封面是正方形：拖动照片调整位置，双指、滚轮或下面的滑块缩放</div>
+      <div class="crop-view" id="cropView"><canvas id="cropCanvas"></canvas></div>
+      <div class="crop-warn" id="cropWarn" hidden>放得太大了，这张照片的像素不够，封面导出会有点糊</div>
+      <label class="crop-zoom"><span>缩放</span><input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1"></label>
+      <div class="btn-row">
+        <button class="btn" id="cropCancel" type="button">取消</button>
+        <button class="btn primary" id="cropOk" type="button">用这张</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
