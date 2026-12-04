@@ -10,8 +10,12 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <script>
+    // 本地打开（localhost）是自己录屏用的，不显示水印；在线版一直显示
+    if (['localhost', '127.0.0.1'].includes(location.hostname)) document.documentElement.classList.add('local');
+  </script>
   <header class="topbar">
-    <div class="brand"><span class="logo"></span><span class="brand-text">黑胶工坊</span></div>
+    <div class="brand"><span class="logo"></span><span class="brand-text">黑胶工坊</span><span class="by-gabe brand-by">小红书 @盖比Gabe</span></div>
     <div class="views">
       <button data-view="cover" type="button">封面</button>
       <button data-view="disc" type="button">唱片</button>
@@ -24,7 +28,7 @@
   <main class="app">
     <section class="stage">
       <div class="canvas-area">
-        <div class="canvas-wrap" id="canvasWrap"><canvas id="stage"></canvas></div>
+        <div class="canvas-wrap" id="canvasWrap"><canvas id="stage"></canvas><span class="by-gabe wm">小红书 @盖比Gabe</span></div>
       </div>
       <div class="stage-foot">
         <span class="stage-hint" id="stageHint"></span>
